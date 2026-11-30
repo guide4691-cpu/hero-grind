@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hero Grind - เกมเก็บเวล 2D เกมแรกของฉัน</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <!-- แถบข้อมูลผู้เล่นด้านบน (HUD) -->
+    <header class="hud">
+      <div class="hud-left">
+        <div class="level-badge">LV. <span id="ui-level">1</span></div>
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-label">HP</span>
+            <div class="bar-track">
+              <div id="ui-hp-bar" class="bar-fill hp-fill" style="width: 100%"></div>
+            </div>
+            <span id="ui-hp-text" class="bar-value">100 / 100</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">EXP</span>
+            <div class="bar-track">
+              <div id="ui-exp-bar" class="bar-fill exp-fill" style="width: 0%"></div>
+            </div>
+            <span id="ui-exp-text" class="bar-value">0 / 30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-pill">⚔️ พลังโจมตี: <strong id="ui-atk">15</strong></div>
+        <div class="stat-pill">👟 ความเร็ว: <strong id="ui-spd">220</strong></div>
+        <div class="stat-pill">💀 สังหาร: <strong id="ui-kills">0</strong></div>
+      </div>
+    </header>
+
+    <!-- พื้นที่วาดเกม (Canvas) -->
+    <main class="stage">
+      <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+      <!-- หน้าต่างเลือกอัปสเตตัสเมื่อ Level Up -->
+      <div id="levelup-modal" class="overlay hidden">
+        <div class="modal-card">
+          <h2>🎉 LEVEL UP!</h2>
+          <p>เลือกพลังที่ต้องการอัปเกรด (คลิก หรือกดเลข 1, 2, 3)</p>
+          <div class="upgrade-grid">
+            <button class="upgrade-btn" data-upgrade="atk">
+              <span class="key-hint">1</span>
+              <span class="icon">⚔️</span>
+              <strong>เพิ่มพลังโจมตี</strong>
+              <small>+6 ATK ตีมอนแรงขึ้น</small>
+            </button>
+            <button class="upgrade-btn" data-upgrade="hp">
+              <span class="key-hint">2</span>
+              <span class="icon">❤️</span>
+              <strong>เพิ่มเลือดสูงสุด</strong>
+              <small>+35 Max HP และฮีลเต็ม</small>
+            </button>
+            <button class="upgrade-btn" data-upgrade="spd">
+              <span class="key-hint">3</span>
+              <span class="icon">⚡</span>
+              <strong>เพิ่มความเร็ว</strong>
+              <small>+25 Speed + ระยะฟันกว้างขึ้น</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- หน้าจอ Game Over -->
+      <div id="gameover-modal" class="overlay hidden">
+        <div class="modal-card">
+          <h2>💀 คุณพ่ายแพ้แล้ว!</h2>
+          <p id="gameover-summary">ไปถึงเลเวล 1 และปราบมอนสเตอร์ได้ 0 ตัว</p>
+          <button id="restart-btn" class="primary-btn">🔄 เล่นใหม่อีกครั้ง</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- คู่มือปุ่มควบคุมด้านล่าง -->
+    <footer class="controls-bar">
+      <span><strong>เดิน:</strong> W A S D หรือ ปุ่มลูกศร</span>
+      <span><strong>โจมตี:</strong> Spacebar หรือ คลิกซ้ายบนจอ</span>
+      <span><strong>ทริค:</strong> เดินเก็บลูกแก้ว EXP และโพชั่นสีแดงที่ตกจากมอนสเตอร์!</span>
+    </footer>
+  </div>
+
+  <!-- โหลดไฟล์โค้ดเกม JavaScript -->
+  <script src="game.js"></script>
+</body>
+</html>

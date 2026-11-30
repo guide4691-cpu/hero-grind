@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #131622;
+  color: #f3f4f6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.game-wrapper {
+  width: 100%;
+  max-width: 832px;
+  background: #1e2235;
+  border: 2px solid #303756;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* แถบสถานะด้านบน */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.level-badge {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #111827;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  min-width: 84px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+
+.bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.bar-label {
+  width: 30px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.bar-track {
+  flex: 1;
+  height: 14px;
+  background: #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.15s ease;
+}
+
+.hp-fill {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.exp-fill {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+}
+
+.bar-value {
+  min-width: 78px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #cbd5e1;
+}
+
+.hud-right {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  background: #141826;
+  border: 1px solid #303756;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* พื้นที่ Canvas และ Overlay */
+.stage {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #334155;
+  background: #1a2e22;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: #1e293b;
+  border: 2px solid #475569;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  max-width: 540px;
+  width: 100%;
+}
+
+.modal-card h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+  color: #fbbf24;
+}
+
+.modal-card p {
+  color: #cbd5e1;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.upgrade-btn {
+  position: relative;
+  background: #0f172a;
+  border: 2px solid #334155;
+  color: #f8fafc;
+  border-radius: 12px;
+  padding: 16px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.upgrade-btn:hover {
+  transform: translateY(-3px);
+  border-color: #fbbf24;
+}
+
+.upgrade-btn .icon {
+  font-size: 26px;
+}
+
+.upgrade-btn small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.key-hint {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 11px;
+  background: #334155;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: #e2e8f0;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.08);
+}
+
+.controls-bar {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+  .upgrade-grid {
+    grid-template-columns: 1fr;
+  }
+}
