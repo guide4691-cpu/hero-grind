@@ -17,7 +17,7 @@ body {
 
 .game-wrapper {
   width: 100%;
-  max-width: 832px;
+  max-width: 840px;
   background: #1e2235;
   border: 2px solid #303756;
   border-radius: 16px;
@@ -30,7 +30,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
@@ -40,7 +40,7 @@ body {
   align-items: center;
   gap: 12px;
   flex: 1;
-  min-width: 280px;
+  min-width: 290px;
 }
 
 .level-badge {
@@ -48,9 +48,9 @@ body {
   color: #111827;
   font-weight: 800;
   font-size: 18px;
-  padding: 10px 14px;
+  padding: 12px 14px;
   border-radius: 12px;
-  min-width: 84px;
+  min-width: 82px;
   text-align: center;
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
 }
@@ -59,25 +59,25 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .bar-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .bar-label {
-  width: 30px;
+  width: 28px;
   font-weight: 700;
   color: #cbd5e1;
 }
 
 .bar-track {
   flex: 1;
-  height: 14px;
+  height: 12px;
   background: #0f172a;
   border-radius: 999px;
   overflow: hidden;
@@ -86,11 +86,15 @@ body {
 
 .bar-fill {
   height: 100%;
-  transition: width 0.15s ease;
+  transition: width 0.12s ease;
 }
 
 .hp-fill {
   background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.mp-fill {
+  background: linear-gradient(90deg, #8b5cf6, #a78bfa);
 }
 
 .exp-fill {
@@ -98,7 +102,7 @@ body {
 }
 
 .bar-value {
-  min-width: 78px;
+  min-width: 72px;
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: #cbd5e1;
@@ -106,6 +110,7 @@ body {
 
 .hud-right {
   display: flex;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -113,9 +118,195 @@ body {
 .stat-pill {
   background: #141826;
   border: 1px solid #303756;
-  padding: 7px 12px;
+  padding: 7px 11px;
   border-radius: 10px;
   font-size: 13px;
+}
+
+.time-pill.is-night {
+  background: #1e1b4b;
+  border-color: #6366f1;
+  color: #c7d2fe;
+}
+
+.camp-prompt {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(120, 53, 15, 0.9);
+  border: 1px solid #f59e0b;
+  color: #fef3c7;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.camp-prompt.hidden {
+  display: none;
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.craft-feedback {
+  min-height: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: -8px;
+  margin-bottom: 12px !important;
+}
+
+.craft-feedback.ok {
+  color: #4ade80 !important;
+}
+
+.craft-feedback.err {
+  color: #f87171 !important;
+}
+
+.craft-btn.can-afford {
+  border-color: #22c55e;
+}
+
+.craft-btn.cant-afford {
+  opacity: 0.55;
+}
+
+.secondary-btn {
+  background: #334155;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: #475569;
+}
+
+/* หน้าต่างเข้าเกม & เลือกสี */
+.join-card {
+  max-width: 440px !important;
+}
+
+.text-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 15px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.color-picker {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.color-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.color-dot.selected {
+  border-color: #ffffff;
+  transform: scale(1.18);
+}
+
+.join-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.join-status {
+  margin-top: 10px !important;
+  margin-bottom: 0 !important;
+  font-size: 12px !important;
+  color: #fbbf24 !important;
+  min-height: 18px;
+}
+
+/* กล่องแชทออนไลน์มุมล่างซ้าย */
+.chat-box {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 220px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 6;
+}
+
+.chat-box.hidden {
+  display: none;
+}
+
+.chat-messages {
+  max-height: 92px;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chat-input {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 4px 7px;
+  color: #f8fafc;
+  font-size: 11px;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.icon-btn {
+  background: #141826;
+  border: 1px solid #303756;
+  color: #f8fafc;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.icon-btn:hover {
+  border-color: #64748b;
 }
 
 /* พื้นที่ Canvas และ Overlay */
@@ -134,9 +325,155 @@ canvas {
   cursor: crosshair;
 }
 
+/* หลอดเลือดบอสด้านบนของ Canvas */
+.boss-hud {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 66%;
+  max-width: 460px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #dc2626;
+  border-radius: 10px;
+  padding: 6px 12px;
+  pointer-events: none;
+}
+
+.boss-hud.hidden {
+  display: none;
+}
+
+.boss-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fca5a5;
+  margin-bottom: 4px;
+}
+
+.boss-track {
+  height: 10px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.boss-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #dc2626, #f97316);
+  transition: width 0.1s ease;
+}
+
+/* แถบสกิลด้านล่างขวา */
+.skill-bar {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.skill-slot {
+  position: relative;
+  width: 78px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 2px solid #475569;
+  border-radius: 10px;
+  padding: 6px 4px;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.12s ease, transform 0.1s ease;
+}
+
+.skill-slot:hover {
+  border-color: #fbbf24;
+  transform: translateY(-2px);
+}
+
+.skill-slot.no-mana {
+  opacity: 0.55;
+}
+
+.skill-slot.triggered {
+  animation: skillPulse 0.28s ease;
+}
+
+.auto-slot.active {
+  border-color: #22c55e;
+  background: rgba(20, 83, 45, 0.9);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+}
+
+.auto-slot.active .skill-cost {
+  color: #86efac;
+  font-weight: 700;
+}
+
+@keyframes skillPulse {
+  0% {
+    transform: scale(1.12);
+    border-color: #fde047;
+    box-shadow: 0 0 14px rgba(253, 224, 71, 0.7);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.skill-key {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fbbf24;
+}
+
+.skill-icon {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.skill-name {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.skill-cost {
+  font-size: 10px;
+  color: #a78bfa;
+}
+
+.skill-cd {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.82);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #f8fafc;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skill-cd.active {
+  opacity: 1;
+}
+
+/* Overlay หน้าต่าง Level Up และ Game Over */
 .overlay {
   position: absolute;
   inset: 0;
+  z-index: 20;
   background: rgba(15, 23, 42, 0.82);
   backdrop-filter: blur(3px);
   display: flex;
@@ -153,9 +490,9 @@ canvas {
   background: #1e293b;
   border: 2px solid #475569;
   border-radius: 16px;
-  padding: 24px;
+  padding: 22px;
   text-align: center;
-  max-width: 540px;
+  max-width: 640px;
   width: 100%;
 }
 
@@ -167,13 +504,13 @@ canvas {
 
 .modal-card p {
   color: #cbd5e1;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   font-size: 14px;
 }
 
 .upgrade-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
@@ -183,7 +520,7 @@ canvas {
   border: 2px solid #334155;
   color: #f8fafc;
   border-radius: 12px;
-  padding: 16px 10px;
+  padding: 16px 8px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -203,7 +540,7 @@ canvas {
 
 .upgrade-btn small {
   color: #94a3b8;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .key-hint {
@@ -242,8 +579,8 @@ canvas {
   color: #94a3b8;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 680px) {
   .upgrade-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 }

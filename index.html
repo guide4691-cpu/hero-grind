@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hero Grind - เกมเก็บเวล 2D เกมแรกของฉัน</title>
+  <title>Hero Grind: Night Camp Online - เกมเก็บเวลเอาชีวิตรอด 2D</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -21,6 +21,13 @@
             <span id="ui-hp-text" class="bar-value">100 / 100</span>
           </div>
           <div class="bar-row">
+            <span class="bar-label">MP</span>
+            <div class="bar-track">
+              <div id="ui-mp-bar" class="bar-fill mp-fill" style="width: 100%"></div>
+            </div>
+            <span id="ui-mp-text" class="bar-value">100 / 100</span>
+          </div>
+          <div class="bar-row">
             <span class="bar-label">EXP</span>
             <div class="bar-track">
               <div id="ui-exp-bar" class="bar-fill exp-fill" style="width: 0%"></div>
@@ -31,9 +38,11 @@
       </div>
 
       <div class="hud-right">
-        <div class="stat-pill">⚔️ พลังโจมตี: <strong id="ui-atk">15</strong></div>
-        <div class="stat-pill">👟 ความเร็ว: <strong id="ui-spd">220</strong></div>
-        <div class="stat-pill">💀 สังหาร: <strong id="ui-kills">0</strong></div>
+        <div class="stat-pill time-pill" id="ui-time-pill">☀️ กลางวัน (35s)</div>
+        <div class="stat-pill">🪵 <strong id="ui-wood">0</strong> · 🪨 <strong id="ui-ore">0</strong></div>
+        <div class="stat-pill">⚔️ <strong id="ui-atk">16</strong> · 💀 <strong id="ui-kills">0</strong></div>
+        <div class="stat-pill" id="ui-online-pill">👥 <strong id="ui-online">1</strong></div>
+        <button id="mute-btn" class="icon-btn" title="เปิด/ปิดเสียง">🔊</button>
       </div>
     </header>
 
@@ -41,29 +50,139 @@
     <main class="stage">
       <canvas id="gameCanvas" width="800" height="500"></canvas>
 
+      <!-- หลอดเลือดบอส -->
+      <div id="boss-hud" class="boss-hud hidden">
+        <div class="boss-title">
+          <span id="ui-boss-name">👑 BOSS</span>
+          <span id="ui-boss-hp-text">500 / 500</span>
+        </div>
+        <div class="boss-track">
+          <div id="ui-boss-hp-bar" class="boss-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- ปุ่มแจ้งเตือนเมื่อยืนในแคมป์ไฟ -->
+      <button id="camp-prompt" class="camp-prompt hidden">
+        🔥 อยู่ในเขตแคมป์ปลอดภัย — กด <strong>C</strong> หรือคลิกเพื่อคราฟต์ของ
+      </button>
+
+      <!-- กล่องแชทออนไลน์มุมล่างซ้าย -->
+      <div id="chat-box" class="chat-box hidden">
+        <div id="chat-messages" class="chat-messages"></div>
+        <input id="chat-input" class="chat-input" type="text" maxlength="120" placeholder="กด Enter เพื่อแชท..." />
+      </div>
+
+      <!-- แถบสกิลด้านล่างของจอเกม -->
+      <div class="skill-bar">
+        <button class="skill-slot" id="skill-q" data-skill="dash">
+          <span class="skill-key">Q</span>
+          <span class="skill-icon">💨</span>
+          <span class="skill-name">พุ่งหลบ</span>
+          <span class="skill-cost">ฟรี</span>
+          <div class="skill-cd" id="cd-q"></div>
+        </button>
+        <button class="skill-slot" id="skill-e" data-skill="wave">
+          <span class="skill-key">E</span>
+          <span class="skill-icon">🔥</span>
+          <span class="skill-name">คลื่นพลัง</span>
+          <span class="skill-cost">25 MP</span>
+          <div class="skill-cd" id="cd-e"></div>
+        </button>
+        <button class="skill-slot" id="skill-r" data-skill="nova">
+          <span class="skill-key">R</span>
+          <span class="skill-icon">💥</span>
+          <span class="skill-name">ท่าไม้ตาย</span>
+          <span class="skill-cost">45 MP</span>
+          <div class="skill-cd" id="cd-r"></div>
+        </button>
+        <button class="skill-slot auto-slot" id="auto-btn" title="เปิด/ปิดระบบฟาร์มอัตโนมัติ">
+          <span class="skill-key">F</span>
+          <span class="skill-icon">🤖</span>
+          <span class="skill-name">ฟาร์มAuto</span>
+          <span class="skill-cost" id="auto-status">ปิด</span>
+        </button>
+      </div>
+
+      <!-- หน้าต่างเข้าเกม (เลือกชื่อ & สีตัวละคร) -->
+      <div id="join-modal" class="overlay">
+        <div class="modal-card join-card">
+          <h2>🔥 Hero Grind: Night Camp</h2>
+          <p id="join-subtitle">ตั้งชื่อตัวละครและเลือกสีฮีโร่ของคุณ</p>
+          <input id="player-name-input" class="text-input" type="text" maxlength="16" placeholder="ตั้งชื่อตัวละคร (เช่น Hero)" value="Hero" />
+          <div class="color-picker" id="color-picker">
+            <button class="color-dot selected" data-color="#38bdf8" style="background:#38bdf8" title="ฟ้า"></button>
+            <button class="color-dot" data-color="#4ade80" style="background:#4ade80" title="เขียว"></button>
+            <button class="color-dot" data-color="#f472b6" style="background:#f472b6" title="ชมพู"></button>
+            <button class="color-dot" data-color="#fbbf24" style="background:#fbbf24" title="ทอง"></button>
+            <button class="color-dot" data-color="#a855f7" style="background:#a855f7" title="ม่วง"></button>
+          </div>
+          <div class="join-actions">
+            <button id="join-online-btn" class="primary-btn">🌐 เข้าเล่นออนไลน์</button>
+            <button id="join-solo-btn" class="secondary-btn">🎮 เล่นคนเดียว (Offline)</button>
+          </div>
+          <p id="join-status" class="join-status"></p>
+        </div>
+      </div>
+
+      <!-- หน้าต่างคราฟต์ของที่แคมป์ไฟ -->
+      <div id="craft-modal" class="overlay hidden">
+        <div class="modal-card">
+          <h2>🔥 โต๊ะคราฟต์แคมป์ไฟ</h2>
+          <p id="craft-bag">วัตถุดิบของคุณ: 🪵 ไม้ 0 · 🪨 แร่ 0 (กดเลข 1-3 เพื่อคราฟต์ หรือ C เพื่อปิด)</p>
+          <p id="craft-feedback" class="craft-feedback"></p>
+          <div class="craft-grid">
+            <button class="upgrade-btn craft-btn" data-craft="sword">
+              <span class="key-hint">1</span>
+              <span class="icon">⚔️</span>
+              <strong>ตีบวกดาบ (+6 ATK)</strong>
+              <small>ใช้ 🪵 3 ไม้ + 🪨 2 แร่</small>
+            </button>
+            <button class="upgrade-btn craft-btn" data-craft="armor">
+              <span class="key-hint">2</span>
+              <span class="icon">🛡️</span>
+              <strong>ทำเกราะ (+35 Max HP)</strong>
+              <small>ใช้ 🪵 4 ไม้ + 🪨 2 แร่</small>
+            </button>
+            <button class="upgrade-btn craft-btn" data-craft="brew">
+              <span class="key-hint">3</span>
+              <span class="icon">🧪</span>
+              <strong>ต้มยาแคมป์ (ฮีลเต็ม + 25 EXP)</strong>
+              <small>ใช้ 🪵 2 ไม้</small>
+            </button>
+          </div>
+          <button id="close-craft-btn" class="secondary-btn">กลับไปลุยต่อ (C / Esc)</button>
+        </div>
+      </div>
+
       <!-- หน้าต่างเลือกอัปสเตตัสเมื่อ Level Up -->
       <div id="levelup-modal" class="overlay hidden">
         <div class="modal-card">
           <h2>🎉 LEVEL UP!</h2>
-          <p>เลือกพลังที่ต้องการอัปเกรด (คลิก หรือกดเลข 1, 2, 3)</p>
+          <p>เลือกพลังที่ต้องการอัปเกรด (คลิก หรือกดเลข 1, 2, 3, 4)</p>
           <div class="upgrade-grid">
             <button class="upgrade-btn" data-upgrade="atk">
               <span class="key-hint">1</span>
               <span class="icon">⚔️</span>
-              <strong>เพิ่มพลังโจมตี</strong>
-              <small>+6 ATK ตีมอนแรงขึ้น</small>
+              <strong>พลังโจมตี</strong>
+              <small>+7 ATK ฟันและสกิลแรงขึ้น</small>
             </button>
             <button class="upgrade-btn" data-upgrade="hp">
               <span class="key-hint">2</span>
               <span class="icon">❤️</span>
-              <strong>เพิ่มเลือดสูงสุด</strong>
-              <small>+35 Max HP และฮีลเต็ม</small>
+              <strong>เลือดสูงสุด</strong>
+              <small>+40 Max HP และฮีลเต็ม</small>
+            </button>
+            <button class="upgrade-btn" data-upgrade="mp">
+              <span class="key-hint">3</span>
+              <span class="icon">🔮</span>
+              <strong>พลังเวท & คูลดาวน์</strong>
+              <small>+30 Max MP + ฟื้น MP ไวขึ้น</small>
             </button>
             <button class="upgrade-btn" data-upgrade="spd">
-              <span class="key-hint">3</span>
+              <span class="key-hint">4</span>
               <span class="icon">⚡</span>
-              <strong>เพิ่มความเร็ว</strong>
-              <small>+25 Speed + ระยะฟันกว้างขึ้น</small>
+              <strong>ความเร็ว & ระยะฟัน</strong>
+              <small>+25 Speed + ดาบยาวขึ้น</small>
             </button>
           </div>
         </div>
@@ -81,13 +200,15 @@
 
     <!-- คู่มือปุ่มควบคุมด้านล่าง -->
     <footer class="controls-bar">
-      <span><strong>เดิน:</strong> W A S D หรือ ปุ่มลูกศร</span>
-      <span><strong>โจมตี:</strong> Spacebar หรือ คลิกซ้ายบนจอ</span>
-      <span><strong>ทริค:</strong> เดินเก็บลูกแก้ว EXP และโพชั่นสีแดงที่ตกจากมอนสเตอร์!</span>
+      <span><strong>เดิน:</strong> W A S D / ลูกศร</span>
+      <span><strong>ฟัน / ตัดไม้-ขุดแร่:</strong> Space / คลิกซ้าย</span>
+      <span><strong>สกิล:</strong> Q · E · R | <strong>คราฟต์:</strong> C | <strong>ออโต้:</strong> F | <strong>แชท:</strong> Enter</span>
     </footer>
   </div>
 
-  <!-- โหลดไฟล์โค้ดเกม JavaScript -->
+  <!-- โหลด Socket.io เมื่อเปิดผ่าน Node.js Server (ถ้าเปิด Offline จะข้ามไปอัตโนมัติ) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="audio.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
